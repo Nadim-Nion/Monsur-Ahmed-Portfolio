@@ -83,7 +83,7 @@ export default function App() {
             </div>
             <h1>Monsur Ahmed</h1>
             <h2>Geography & Environment</h2>
-            <p className="mt-5 max-w-[485px]">
+            <p className="mt-5 max-w-121.25">
               I’m a lecturer and researcher exploring sustainable development
               through GIS, field research and education in Bangladesh.
             </p>

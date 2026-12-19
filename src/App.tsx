@@ -1,0 +1,186 @@
+import { lazy, Suspense, useState, useEffect } from "react";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  ArrowUp,
+  Globe2,
+  FileText,
+  Menu,
+  X,
+  MapPin,
+  Expand,
+} from "lucide-react";
+import { sections, history, certificates, cv, email } from "./data";
+import { Landscape } from "./components/Landscape";
+const Viewer = lazy(() => import("./components/Viewer"));
+function Header() {
+  const [open, set] = useState(false);
+  const [active, select] = useState("Home");
+  useEffect(() => {
+    function scroll() {
+      const bottom =
+        window.scrollY + innerHeight >= document.body.scrollHeight - 2;
+      select(
+        bottom
+          ? "Contact"
+          : sections
+              .filter(
+                (s) =>
+                  document.getElementById(s)!.getBoundingClientRect().top <=
+                  120,
+              )
+              .at(-1) || "Home",
+      );
+    }
+    scroll();
+    window.addEventListener("scroll", scroll);
+    return () => window.removeEventListener("scroll", scroll);
+  }, []);
+  return (
+    <header onKeyDown={(e) => e.key === "Escape" && set(false)}>
+      <div className="shell flex items-center justify-between h-20">
+        <a href="#Home" className="brand" onClick={() => set(false)}>
+          <Globe2 size={31} strokeWidth={1.45} />
+          Monsur Ahmed
+        </a>
+        <button
+          aria-expanded={open}
+          aria-label="Toggle menu"
+          className="lg:hidden"
+          onClick={() => set(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav className={open ? "flex" : "hidden lg:flex"}>
+          {sections.map((s) => (
+            <a
+              key={s}
+              href={"#" + s}
+              aria-current={active === s ? "location" : undefined}
+              onClick={() => set(false)}
+            >
+              {s}
+              {s === "Contact" && <ArrowUpRight size={17} />}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+export default function App() {
+  const [doc, show] = useState<typeof cv | null>(null);
+  return (
+    <>
+      <Header />
+      <main>
+        <section id="Home">
+          <Landscape />
+          <div className="shell relative">
+            <div className="label flex gap-2 items-center">
+              <MapPin size={16} />
+              Chandpur, Bangladesh
+            </div>
+            <h1>Monsur Ahmed</h1>
+            <h2>Geography & Environment</h2>
+            <p className="mt-5 max-w-[485px]">
+              I’m a lecturer and researcher exploring sustainable development
+              through GIS, field research and education in Bangladesh.
+            </p>
+            <div className="flex gap-3 mt-8 flex-wrap">
+              <a className="btn primary" href="#Research">
+                Explore research <ArrowDown size={17} />
+              </a>
+              <button className="btn" onClick={() => show(cv)}>
+                <FileText size={17} />
+                View CV
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="About" className="shell about">
+          <img src="profile.png" alt="Monsur Ahmed" />
+          <div>
+            <div className="label">About me</div>
+            <h2>Teaching and fieldwork</h2>
+            <p>
+              I teach at KFT Collegiate School in Matlab South. My work connects
+              the questions I ask in the classroom with the places I study, from
+              rural schools in Chandpur to urban communities in Dhaka and
+              Comilla.
+            </p>
+            <div className="flex gap-2 flex-wrap mt-5">
+              {[
+                "GIS & remote sensing",
+                "SPSS",
+                "KoboToolbox",
+                "Zotero",
+                "LaTeX",
+              ].map((s) => (
+                <span key={s}>{s}</span>
+              ))}
+            </div>
+          </div>
+        </section>
+        {history.map(({ title, entries }) => (
+          <section key={title} id={title} className="shell groupRow">
+            <h2>{title}</h2>
+            <div>
+              {entries.map(([date, name, text]) => (
+                <article key={name}>
+                  <div className="label">{date}</div>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+        <section
+          className="shell py-20 border-t border-black/10"
+          id="Certificates"
+        >
+          <h2>Certificates</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+            {certificates.map((c) => (
+              <button className="cert" key={c.file} onClick={() => show(c)}>
+                <img loading="lazy" src={c.thumbnail} alt="" />
+                <strong>
+                  {c.title}
+                  <Expand size={16} />
+                </strong>
+              </button>
+            ))}
+          </div>
+        </section>
+      </main>
+      <footer id="Contact">
+        <div className="shell py-16">
+          <div className="label">Contact</div>
+          <h2>Get in touch</h2>
+          <a
+            href={"mailto:" + email}
+            className="inline-flex items-center gap-1 underline underline-offset-4"
+          >
+            {email}
+            <ArrowUpRight size={18} />
+          </a>
+          <a href="#Home" className="flex gap-2 mt-12 text-sm">
+            Back to top <ArrowUp size={18} />
+          </a>
+        </div>
+      </footer>
+      {doc && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 bg-white/80 grid place-items-center">
+              Opening viewer…
+            </div>
+          }
+        >
+          <Viewer {...doc} close={() => show(null)} />
+        </Suspense>
+      )}
+    </>
+  );
+}

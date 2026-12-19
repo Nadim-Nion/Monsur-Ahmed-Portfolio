@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@theme {
+  --breakpoint-xs: 24rem;
+  --breakpoint-monitor: 100rem;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+body {
+  background: #faf9f3;
+  color: #133f37;
+  font:
+    500 16px/1.65 "Manrope Variable",
+    sans-serif;
+}
+.shell {
+  width: min(86%, 1280px);
+  margin: auto;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #faf9f3fa;
+  border-bottom: 1px solid #153f371a;
+}
+.brand,
+h1,
+h2,
+h3 {
+  font-family: "Newsreader Variable", serif;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.brand,
+nav a,
+.btn,
+.bar,
+strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  font-size: 25px;
+  font-weight: 600;
+}
+nav {
+  gap: clamp(15px, 2vw, 38px);
+  font-weight: 700;
+  font-size: 14px;
+  align-items: center;
+}
+nav a[aria-current],
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+nav a:last-child,
+.btn {
+  border: 1px solid;
+  border-radius: 40px;
+  padding: 10px 21px;
+}
+.btn {
+  font-size: 14px;
+  font-weight: 750;
+  padding: 13px 23px;
+  transition: 0.2s;
+}
+.primary,
+nav a:last-child,
+.btn:hover {
+  background: #154f43;
+  color: white;
+  border-color: #154f43;
+}
+button {
+  cursor: pointer;
+}
+.btn:hover,
+.cert:hover {
+  transform: translateY(-3px);
+}
+#Home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(95px, 8.5vw, 165px) 0;
+  background: #f5f5eb;
+}
+.art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 76%;
+  height: 100%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #0001 16%, black 53%);
+}
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  font-weight: 800;
+  color: #356958;
+}
+h1 {
+  font-size: clamp(64px, 7.15vw, 118px);
+  margin: 30px 0 5px;
+  letter-spacing: -0.06em;
+}
+h2 {
+  font-size: clamp(36px, 3.55vw, 64px);
+}
+#Home h2 {
+  font-size: clamp(27px, 2.65vw, 46px);
+  color: #386859;
+}
+p {
+  color: #455952;
+  line-height: 1.8;
+}
+#Home p {
+  font-size: clamp(16px, 1.23vw, 20px);
+  width: 43%;
+}
+.about,
+.groupRow {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 5%;
+  padding: 80px 0;
+  align-items: start;
+}
+.about img {
+  width: 230px;
+  border-radius: 50%;
+  margin: auto;
+  border: 8px solid #e3eadf;
+}
+.about h2,
+footer h2 {
+  margin: 15px 0;
+}
+span {
+  font-size: 13px;
+  background: #e6ede4;
+  padding: 6px 14px;
+  border-radius: 30px;
+}
+.groupRow,
+article + article {
+  border-top: 1px solid #153f3729;
+}
+article + article {
+  margin-top: 32px;
+  padding-top: 32px;
+}
+h3 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+.cert {
+  background: white;
+  border: 1px solid #dde2da;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.2s;
+  text-align: left;
+}
+.cert img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  padding: 14px;
+  background: #edf0e9;
+}
+strong {
+  padding: 14px;
+  justify-content: space-between;
+  font-size: 14px;
+  min-height: 76px;
+}
+footer {
+  background: #143f36;
+  color: white;
+}
+footer .label {
+  color: #bcd8bd;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  margin: auto;
+  width: min(95vw, 900px);
+  height: 90dvh;
+  border-radius: 14px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #09231fc9;
+}
+.bar {
+  padding: 10px;
+  justify-content: center;
+  min-height: 56px;
+}
+.bar button,
+.bar a {
+  padding: 6px;
+}
+button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (max-width: 1023px) {
+  nav {
+    position: absolute;
+    inset: 79px 0 auto;
+    background: #faf9f3;
+    padding: 22px;
+    flex-direction: column;
+    box-shadow: 0 15px 20px #1232;
+  }
+  .shell {
+    width: 90%;
+  }
+  #Home p {
+    width: 51%;
+  }
+  .art {
+    width: 72%;
+    mask-image: linear-gradient(to right, transparent 10%, black 68%);
+  }
+}
+@media (max-width: 760px) {
+  #Home {
+    padding: 56px 0 56vw;
+  }
+  #Home p {
+    width: 100%;
+  }
+  .art {
+    width: 112%;
+    height: 63vw;
+    mask-image: linear-gradient(transparent, black 32%);
+  }
+  h1 {
+    font-size: 12.6vw;
+    margin-top: 22px;
+  }
+  #Home h2 {
+    font-size: 6.7vw;
+  }
+  .about,
+  .groupRow {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 48px 0;
+  }
+  .about img {
+    margin: 0;
+    width: 155px;
+  }
+  .btn {
+    padding: 12px 14px;
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}

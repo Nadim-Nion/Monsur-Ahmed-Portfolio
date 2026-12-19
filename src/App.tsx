@@ -136,6 +136,7 @@ export default function App() {
             </div>
           </section>
         ))}
+        {/* Certificates */}
         <section
           className="shell py-20 border-t border-black/10"
           id="Certificates"

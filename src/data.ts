@@ -12,12 +12,69 @@ export const cv = {
   title: "Monsur Ahmed · Europass CV",
   file: "Monsur-Ahmed.pdf",
 };
-export const certificates = [
+const pdfCertificates = [
   "Research Methodology",
   "GIS & Remote Sensing",
   "Master ChatGPT",
   "Basics of Microsoft Power BI",
 ].map((title, i) => ({ title, file: i + ".pdf", thumbnail: i + ".jpg" }));
+const additionalCertificates = [
+  // ["image-1.webp", "Master ChatGPT"],
+  [
+    "image-2.webp",
+    "Active Learning Strategies, Lesson Planning, and Assessment",
+  ],
+  ["image-3.webp", "Certificate for Medium of Instruction"],
+  ["image-4.webp", "Teacher Training Workshop"],
+  ["image-5.webp", "Coronavirus Disease (COVID-19) · Copy 1"],
+  ["image-6.webp", "Invest in Education · Universal Children’s Day 2014"],
+  ["image-7.webp", "YouTubing · Copy 1"],
+  ["image-8.webp", "COVID-19 Awareness and Prevention · Copy 1"],
+  ["image-9.webp", "Advanced Program in Digital Marketing"],
+  [
+    "image-10.webp",
+    "Assessment Guidance for Class VI and VII as per National Curriculum 2022",
+  ],
+  ["image-11.webp", "YouTubing · Copy 2"],
+  ["image-12.webp", "BD Jobs · Copy 1"],
+  ["image-13.webp", "BD Jobs · Copy 2"],
+  [
+    "image-14.webp",
+    "National Curriculum 2022 · Subject-based Online Training (History and Social Science)",
+  ],
+  ["image-15.webp", "Coronavirus Disease (COVID-19) · Copy 2"],
+  ["image-16.webp", "Starting Your Company · Copy 1"],
+  ["image-17.webp", "Public Speaking Fundamentals · Copy 1"],
+  ["image-18.webp", "Windows Operating System and Microsoft Office"],
+  ["image-19.webp", "COVID-19 Awareness and Prevention · Copy 2"],
+  [
+    "image-20.webp",
+    "COVID-19: Special Course for Informal Healthcare Providers · Copy 1",
+  ],
+  ["image-21.webp", "Spoken English"],
+  [
+    "image-22.webp",
+    "COVID-19: Special Course for Informal Healthcare Providers · Copy 2",
+  ],
+  ["image-23.webp", "English Fundamentals · Copy 1"],
+  ["image-24.webp", "Personal Leadership · Copy 1"],
+  ["image-25.webp", "English Fundamentals · Copy 2"],
+  [
+    "image-26.webp",
+    "Online Instructional Course for Class VI and VII Summative Assessment",
+  ],
+  ["image-27.webp", "Personal Leadership · Copy 2"],
+  ["image-28.webp", "Public Speaking Fundamentals · Copy 2"],
+  ["image-29.webp", "National Curriculum Framework 2021"],
+  ["image-30.webp", "Starting Your Company · Copy 2"],
+].map(([thumbnail, title]) => ({
+  title,
+  thumbnail,
+  file: thumbnail.replace(/\.(?:jpe?g|png|webp)$/i, ".pdf"),
+}));
+
+export const certificates = [...pdfCertificates, ...additionalCertificates];
+
 export const history = [
   {
     title: "Research",

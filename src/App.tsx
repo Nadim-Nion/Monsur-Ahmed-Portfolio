@@ -1,17 +1,17 @@
-import { lazy, Suspense, useState, useEffect } from "react";
 import {
-  ArrowUpRight,
   ArrowDown,
   ArrowUp,
-  Globe2,
+  ArrowUpRight,
+  Expand,
   FileText,
+  Globe2,
+  MapPin,
   Menu,
   X,
-  MapPin,
-  Expand,
 } from "lucide-react";
-import { sections, history, certificates, cv, email } from "./data";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Landscape } from "./components/Landscape";
+import { certificates, cv, email, history, sections } from "./data";
 const Viewer = lazy(() => import("./components/Viewer"));
 function Header() {
   const [open, set] = useState(false);
@@ -95,6 +95,23 @@ export default function App() {
                 <FileText size={17} />
                 View CV
               </button>
+              {/* ORCID Profile */}
+              <a
+                href="https://orcid.org/0009-0001-6596-2505"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Monsur Ahmed's ORCID profile"
+                className="btn inline-flex items-center gap-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              >
+                <img
+                  src="https://orcid.org/sites/default/files/images/orcid_16x16.png"
+                  alt=""
+                  width={20}
+                  height={20}
+                />
+                ORCID iD
+                <ArrowUpRight size={16} />
+              </a>
             </div>
           </div>
         </section>

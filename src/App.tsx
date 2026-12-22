@@ -10,9 +10,10 @@ import {
 } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { AnimatedTimeline } from "./components/AnimatedTimeline";
-import { HeroPortrait } from "./components/HeroPortrait";
-import { certificates, cv, email, history, sections } from "./data";
 import { GeographyIllustration } from "./components/GeographyIllustration";
+import { HeroPortrait } from "./components/HeroPortrait";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { certificates, cv, email, history, sections } from "./data";
 const Viewer = lazy(() => import("./components/Viewer"));
 
 function Header() {
@@ -85,6 +86,8 @@ export default function App() {
   return (
     <>
       <Header />
+      {/* Day and Night Mode Toggle */}
+      <ThemeToggle />
       <main>
         {/* Home Section */}
         {/* <section id="Home">

@@ -1,0 +1,301 @@
+/* =========================================
+   FLOATING THEME TOGGLE BUTTON
+========================================= */
+
+html .monsur-theme {
+  position: fixed;
+  z-index: 10;
+
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  color: #fff;
+  background: #154f43;
+
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 20px #062d2940;
+}
+
+/* Keyboard accessibility */
+
+html .monsur-theme:focus-visible {
+  outline: 3px solid #439e88;
+  outline-offset: 4px;
+}
+
+/* Hide theme toggle when PDF modal is open */
+
+body:has(dialog[open]) .monsur-theme {
+  display: none;
+}
+
+/* =========================================
+   DARK MODE COLOR VARIABLES
+========================================= */
+
+html.dark {
+  color-scheme: dark;
+
+  --ma-bg: #0d201e;
+  --ma-panel: #142e2a;
+  --ma-text: #f4f6ec;
+  --ma-copy: #c4d6d1;
+  --ma-accent: #9ce2c5;
+  --ma-line: #365950;
+
+  background: var(--ma-bg);
+}
+
+/* =========================================
+   BODY AND MAIN CONTENT
+========================================= */
+
+html.dark body,
+html.dark main {
+  color: var(--ma-text);
+  background: var(--ma-bg);
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+html.dark header,
+html.dark header nav {
+  background: #102622;
+  color: var(--ma-text);
+  border-color: var(--ma-line);
+}
+
+/* =========================================
+   HOME SECTION
+========================================= */
+
+html.dark #Home {
+  background: #122c27;
+  color: var(--ma-text);
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+html.dark :is(p, .timeline-content p) {
+  color: var(--ma-copy);
+}
+
+html.dark :is(.label, #Home h2, footer .label) {
+  color: var(--ma-accent);
+}
+
+/* =========================================
+   BUTTONS AND INTERACTIVE ELEMENTS
+========================================= */
+
+html.dark :is(
+  .btn,
+  .cert,
+  dialog,
+  dialog .bar,
+  dialog input
+) {
+  background: var(--ma-panel);
+  color: var(--ma-text);
+  border-color: var(--ma-line);
+}
+
+html.dark :is(
+  .btn.primary,
+  .btn:hover,
+  header nav a:last-child,
+  .monsur-theme,
+  .timeline-heading:hover .timeline-icon
+) {
+  background: var(--ma-accent);
+  color: #0b3127;
+  border-color: var(--ma-accent);
+}
+
+/* =========================================
+   ABOUT SECTION AND SKILL TAGS
+========================================= */
+
+html.dark #About span,
+html.dark .cert strong span {
+  background: #21463d;
+  color: #d5f6e6;
+}
+
+/* =========================================
+   SECTION BORDERS
+========================================= */
+
+html.dark :is(
+  .groupRow,
+  article + article,
+  #Certificates
+) {
+  border-color: var(--ma-line);
+}
+
+/* =========================================
+   RESEARCH, EXPERIENCE AND EDUCATION
+========================================= */
+
+html.dark .timeline-section {
+  --timeline-primary: var(--ma-accent);
+  --timeline-secondary: #77c6aa;
+  --timeline-border: #416c60;
+  --timeline-soft: #203f38;
+  --timeline-glow: #77c6aa25;
+}
+
+html.dark .timeline-dot {
+  background: var(--ma-bg);
+}
+
+/* =========================================
+   HERO PORTRAIT
+========================================= */
+
+html.dark :is(
+  .portrait-background,
+  .geo-illustration
+) {
+  background: linear-gradient(
+    145deg,
+    #173a33,
+    #235244
+  );
+
+  color: var(--ma-accent);
+}
+
+html.dark .portrait-ring {
+  border-color: #75bdab80;
+}
+
+/* Floating badges and GIS controls */
+
+html.dark :is(
+  .portrait-badge,
+  .geo-caption,
+  .geo-compass
+) {
+  background: #183b34;
+  color: #e4f8ef;
+  border-color: #4b7468;
+}
+
+/* =========================================
+   GEOGRAPHY ILLUSTRATION
+========================================= */
+
+html.dark .geo-grid {
+  background-image:
+    linear-gradient(
+      #a0e7cd12 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #a0e7cd12 1px,
+      transparent 1px
+    );
+}
+
+/* =========================================
+   CERTIFICATES
+========================================= */
+
+html.dark .cert img {
+  background: #203b36;
+}
+
+html.dark .cert:hover {
+  border-color: var(--ma-accent);
+}
+
+/* =========================================
+   CONTACT AND FOOTER
+========================================= */
+
+html.dark footer {
+  background: #071815;
+  color: var(--ma-text);
+}
+
+/* =========================================
+   PDF VIEWER MODAL
+========================================= */
+
+html.dark dialog::backdrop {
+  background: #020c0ac9;
+}
+
+html.dark dialog :is(
+  .bg-white,
+  .bg-gray-100,
+  .bg-stone-100,
+  .bg-neutral-100
+) {
+  background: var(--ma-panel);
+  color: var(--ma-text);
+}
+
+/* PDF loading state */
+
+html.dark .fixed[class~="bg-white/80"] {
+  background: #0d201ee6;
+  color: var(--ma-text);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+html.dark :is(
+  a,
+  button,
+  input
+):focus-visible {
+  outline: 3px solid #7bcfb8;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   THEME TOGGLE ANIMATION
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  html .monsur-theme {
+    transition:
+      transform 0.2s,
+      background-color 0.2s;
+  }
+
+  html .monsur-theme:hover {
+    transform: translateY(-2px);
+  }
+
+  html .monsur-theme svg {
+    animation: ma-icon 0.26s ease-out;
+  }
+
+  @keyframes ma-icon {
+    from {
+      transform: rotate(-40deg) scale(0.7);
+      opacity: 0.3;
+    }
+  }
+}

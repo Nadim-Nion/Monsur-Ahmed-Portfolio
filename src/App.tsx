@@ -11,6 +11,7 @@ import {
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Landscape } from "./components/Landscape";
 import { certificates, cv, email, history, sections } from "./data";
+import { AnimatedTimeline } from "./components/AnimatedTimeline";
 const Viewer = lazy(() => import("./components/Viewer"));
 
 function Header() {
@@ -77,12 +78,14 @@ function Header() {
     </header>
   );
 }
+
 export default function App() {
   const [doc, show] = useState<typeof cv | null>(null);
   return (
     <>
       <Header />
       <main>
+        {/* Home Section */}
         <section id="Home">
           <Landscape />
           <div className="shell relative">
@@ -145,6 +148,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        {/* About */}
         <section id="About" className="shell about">
           {/* <img src="profile.png" alt="Monsur Ahmed" /> */}
           <img src="Monsur_Ahmed_DP.jpg" alt="Monsur Ahmed" />
@@ -170,7 +174,9 @@ export default function App() {
             </div>
           </div>
         </section>
-        {history.map(({ title, entries }) => (
+
+        {/* Reseaech, Experience and Education Section */}
+        {/* {history.map(({ title, entries }) => (
           <section key={title} id={title} className="shell groupRow">
             <h2>{title}</h2>
             <div>
@@ -183,8 +189,13 @@ export default function App() {
               ))}
             </div>
           </section>
+        ))} */}
+        {/* New Research, Experience and Education */}
+        {history.map(({ title, entries }) => (
+          <AnimatedTimeline key={title} title={title} entries={entries} />
         ))}
-        {/* Certificates */}
+
+        {/* Certificates Section */}
         <section
           className="shell py-20 border-t border-black/10"
           id="Certificates"

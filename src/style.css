@@ -279,3 +279,395 @@ button:disabled {
     transition: none !important;
   }
 }
+
+
+/* =========================================
+   Animated Timeline
+========================================= */
+
+.timeline-section {
+  --timeline-primary: #17564b;
+  --timeline-secondary: #338675;
+  --timeline-border: rgba(23, 86, 75, 0.18);
+  --timeline-soft: rgba(23, 86, 75, 0.08);
+  --timeline-glow: rgba(23, 86, 75, 0.2);
+}
+
+/* Section heading */
+
+.timeline-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  align-self: start;
+}
+
+.timeline-heading h2 {
+  margin: 0;
+}
+
+/* Section icon */
+
+.timeline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--timeline-soft);
+  color: var(--timeline-primary);
+  border: 1px solid var(--timeline-border);
+
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.timeline-heading:hover .timeline-icon {
+  background: var(--timeline-primary);
+  color: white;
+  transform: translateY(-4px) rotate(-6deg);
+}
+
+/* Timeline container */
+
+.timeline-container {
+  position: relative;
+  min-width: 0;
+}
+
+/* Individual timeline entry */
+
+.timeline-section .timeline-item {
+  position: relative;
+  margin: 0;
+  padding: 0 0 48px 40px;
+  border: none;
+}
+
+.timeline-section .timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Static background line */
+
+.timeline-track {
+  position: absolute;
+  top: 10px;
+  left: 9px;
+  width: 2px;
+  height: 100%;
+  background: var(--timeline-border);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Hide the line after the last entry */
+
+.timeline-item:last-child .timeline-track {
+  display: none;
+}
+
+/* Animated progress line */
+
+.timeline-progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    to bottom,
+    var(--timeline-primary),
+    var(--timeline-secondary)
+  );
+
+  transform: scaleY(0);
+  transform-origin: top;
+
+  transition: transform 0.9s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-visible .timeline-progress {
+  transform: scaleY(1);
+}
+
+/* Timeline dot */
+
+.timeline-dot {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+
+  border: 2px solid var(--timeline-primary);
+  border-radius: 50%;
+
+  background: white;
+
+  opacity: 0;
+  transform: scale(0);
+
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s ease;
+}
+
+.timeline-visible .timeline-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Inner dot */
+
+.timeline-dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: var(--timeline-primary);
+
+  transition: transform 0.3s ease;
+}
+
+/* Pulse effect */
+
+.timeline-visible .timeline-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+
+  border: 2px solid var(--timeline-secondary);
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  animation: timelinePulse 1.2s ease-out 0.3s 2;
+}
+
+@keyframes timelinePulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+/* Content reveal animation */
+
+.timeline-content {
+  opacity: 0;
+
+  transform: translateY(30px);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-visible .timeline-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Date label */
+
+.timeline-content .label {
+  display: inline-flex;
+  align-items: center;
+
+  margin-bottom: 10px;
+
+  color: var(--timeline-primary);
+}
+
+/* Timeline title */
+
+.timeline-content h3 {
+  margin-top: 0;
+
+  transition: color 0.3s ease;
+}
+
+/* Timeline description */
+
+.timeline-content p {
+  margin-bottom: 0;
+  line-height: 1.8;
+}
+
+/* Hover interactions */
+
+@media (hover: hover) {
+  .timeline-visible:hover .timeline-dot {
+    transform: scale(1.2);
+
+    box-shadow:
+      0 0 0 6px var(--timeline-soft),
+      0 0 0 12px var(--timeline-glow);
+  }
+
+  .timeline-item:hover .timeline-dot-inner {
+    transform: scale(1.15);
+  }
+
+  .timeline-item:hover h3 {
+    color: var(--timeline-secondary);
+  }
+}
+
+/* =========================================
+   Timeline Responsive Design
+========================================= */
+
+/* Desktop and larger screens */
+
+@media (min-width: 1024px) {
+  .timeline-heading {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  .timeline-heading {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .timeline-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+
+  .timeline-section .timeline-item {
+    padding-left: 36px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .timeline-section.groupRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .timeline-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .timeline-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .timeline-section .timeline-item {
+    padding-left: 30px;
+    padding-bottom: 36px;
+  }
+
+  .timeline-dot {
+    width: 16px;
+    height: 16px;
+    top: 3px;
+  }
+
+  .timeline-dot-inner {
+    width: 6px;
+    height: 6px;
+  }
+
+  .timeline-track {
+    left: 7px;
+  }
+
+  .timeline-content p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+}
+
+/* Extra-small mobile */
+
+@media (max-width: 380px) {
+  .timeline-section .timeline-item {
+    padding-left: 26px;
+    padding-bottom: 30px;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.15rem;
+  }
+}
+
+/* Large monitors */
+
+@media (min-width: 1920px) {
+  .timeline-section .timeline-item {
+    padding-left: 48px;
+    padding-bottom: 56px;
+  }
+}
+
+/* Dark mode */
+
+.dark .timeline-section {
+  --timeline-primary: #86d6bd;
+  --timeline-secondary: #a7f3d0;
+  --timeline-border: rgba(134, 214, 189, 0.2);
+  --timeline-soft: rgba(134, 214, 189, 0.1);
+  --timeline-glow: rgba(134, 214, 189, 0.15);
+}
+
+.dark .timeline-dot {
+  background: #102b26;
+}
+
+.dark .timeline-heading:hover .timeline-icon {
+  color: #102b26;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-content,
+  .timeline-dot,
+  .timeline-dot-inner,
+  .timeline-progress,
+  .timeline-icon,
+  .timeline-content h3,
+  .timeline-dot::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1;
+  }
+
+  .timeline-dot::after {
+    display: none;
+  }
+}

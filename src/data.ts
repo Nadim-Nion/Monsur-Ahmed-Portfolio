@@ -10,7 +10,8 @@ export const sections = [
 export const email = "amonsur.niru@gmail.com";
 export const cv = {
   title: "Monsur Ahmed · Europass CV",
-  file: "Monsur-Ahmed.pdf",
+  // file: "Monsur-Ahmed.pdf",
+  file: "Monsur_Ahmed_New_CV.pdf",
 };
 const pdfCertificates = [
   "Research Methodology",
@@ -71,7 +72,7 @@ const additionalCertificates = [
   title,
   // thumbnail,
   // file: thumbnail.replace(/\.(?:jpe?g|png|webp)$/i, ".pdf"),
-   thumbnail: `/${thumbnail}`,
+  thumbnail: `/${thumbnail}`,
   file: `/${thumbnail.replace(/\.(?:jpg|jpeg|png|webp)$/i, ".pdf")}`,
 }));
 export const certificates = [...pdfCertificates, ...additionalCertificates];

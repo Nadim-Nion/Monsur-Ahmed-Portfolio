@@ -116,7 +116,8 @@ export default function App() {
           </div>
         </section>
         <section id="About" className="shell about">
-          <img src="profile.png" alt="Monsur Ahmed" />
+          {/* <img src="profile.png" alt="Monsur Ahmed" /> */}
+          <img src="Monsur_Ahmed_DP.jpg" alt="Monsur Ahmed" />
           <div>
             <div className="label">About me</div>
             <h2>Teaching and fieldwork</h2>

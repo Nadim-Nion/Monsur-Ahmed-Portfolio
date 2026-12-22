@@ -94,26 +94,31 @@ export const history = [
       ],
     ],
   },
-  {
-    title: "Experience",
-    entries: [
-      [
-        "2022 – Present",
-        "Lecturer · KFT Collegiate School",
-        "I teach Geography and Environment, Bangladesh Studies and Global Studies in Matlab South. I supervise student research and have served as Debate Club adviser and president of the Green Campus Initiative.",
-      ],
-      [
-        "2018 – 2021",
-        "Territory Officer · Akij Corporation Limited",
-        "In Chattogram, I managed sales and distributor relationships, tracked market share and prepared daily and monthly performance reports.",
-      ],
-      [
-        "November 2014",
-        "Volunteer · Invest in Education",
-        "I participated in a Dhaka program exploring ways to improve education.",
-      ],
+ {
+  title: "Experience",
+  entries: [
+    [
+      "October 2026 – Present",
+      "Country President · Uplift Nature Organization (UNO)",
+      "I represent Uplift Nature Organization in Bangladesh at official meetings and environmental summits. I recruit, coordinate and manage youth volunteers, coordinators and team members. I also plan and lead tree plantation drives, environmental awareness campaigns and climate education programs while preparing monthly activity reports.",
     ],
-  },
+    [
+      "January 2022 – Present",
+      "Lecturer · KFT Collegiate School",
+      "I teach Geography and Environment, Bangladesh Studies and Global Studies in Matlab South. I supervise student research and have served as Debate Club adviser and president of the Green Campus Initiative.",
+    ],
+    [
+      "April 2018 – December 2021",
+      "Territory Officer · Akij Corporation Limited",
+      "In Chattogram, I managed sales and distributor relationships, tracked market share and prepared daily and monthly performance reports.",
+    ],
+    [
+      "November 2014",
+      "Volunteer · Invest in Education",
+      "I participated in a Dhaka program exploring ways to improve education.",
+    ],
+  ],
+},
   {
     title: "Education",
     entries: [

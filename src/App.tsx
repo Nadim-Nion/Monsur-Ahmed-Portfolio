@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Expand,
   FileText,
-  Globe2,
   MapPin,
   Menu,
   X,
@@ -13,6 +12,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Landscape } from "./components/Landscape";
 import { certificates, cv, email, history, sections } from "./data";
 const Viewer = lazy(() => import("./components/Viewer"));
+
 function Header() {
   const [open, set] = useState(false);
   const [active, select] = useState("Home");
@@ -40,7 +40,16 @@ function Header() {
     <header onKeyDown={(e) => e.key === "Escape" && set(false)}>
       <div className="shell flex items-center justify-between h-20">
         <a href="#Home" className="brand" onClick={() => set(false)}>
-          <Globe2 size={31} strokeWidth={1.45} />
+          {/* <Globe2 size={31} strokeWidth={1.45} /> */}
+          <img
+            src="/profile.png"
+            alt="Monsur Ahmed"
+            width={40}
+            height={40}
+            className="size-10 shrink-0 rounded-full object-cover object-top
+               border-2 border-emerald-600
+               transition-transform duration-300 hover:scale-110"
+          />
           Monsur Ahmed
         </a>
         <button

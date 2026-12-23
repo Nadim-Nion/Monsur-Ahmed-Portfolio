@@ -45,7 +45,8 @@ function Header() {
         <a href="#Home" className="brand" onClick={() => set(false)}>
           {/* <Globe2 size={31} strokeWidth={1.45} /> */}
           <img
-            src="/profile.png"
+            // src="/profile.png"
+            src="/Monsur_Ahmed_DP.jpg"
             alt="Monsur Ahmed"
             width={40}
             height={40}

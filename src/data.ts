@@ -10,7 +10,6 @@ export const sections = [
 export const email = "amonsur.niru@gmail.com";
 export const cv = {
   title: "Monsur Ahmed · Europass CV",
-  // file: "Monsur-Ahmed.pdf",
   file: "Monsur_Ahmed_New_CV.pdf",
 };
 const pdfCertificates = [
@@ -20,59 +19,45 @@ const pdfCertificates = [
   "Basics of Microsoft Power BI",
 ].map((title, i) => ({ title, file: i + ".pdf", thumbnail: i + ".jpg" }));
 const additionalCertificates = [
-  // ["image-1.webp", "Master ChatGPT"],
   [
     "image-2.webp",
     "Active Learning Strategies, Lesson Planning, and Assessment",
   ],
   ["image-3.webp", "Certificate for Medium of Instruction"],
   ["image-4.webp", "Teacher Training Workshop"],
-  ["image-5.webp", "Coronavirus Disease (COVID-19)"],
+  // ["image-5.webp", "Coronavirus Disease (COVID-19)"],
   ["image-6.webp", "Invest in Education · Universal Children’s Day 2014"],
-  ["image-7.webp", "YouTube Content Creation (YouTubing)"],
+  // ["image-7.webp", "YouTube Content Creation (YouTubing)"],
   ["image-8.webp", "COVID-19 Awareness and Prevention"],
   ["image-9.webp", "Advanced Program in Digital Marketing"],
   [
     "image-10.webp",
     "Assessment Guidance for Class VI and VII as per National Curriculum 2022",
   ],
-  // ["image-11.webp", "YouTubing"],
-  ["image-12.webp", "Online Job Search and Career Development (BD Jobs)"],
-  // ["image-13.webp", "BD Jobs"],
+  // ["image-12.webp", "Online Job Search and Career Development (BD Jobs)"],
   [
     "image-14.webp",
     "National Curriculum 2022 · Subject-based Online Training (History and Social Science)",
   ],
   ["image-15.webp", "Coronavirus Disease (COVID-19)"],
-  // ["image-16.webp", "Starting Your Company"],
   ["image-16.webp", "Starting Your Company"],
   ["image-17.webp", "Public Speaking Fundamentals"],
   ["image-18.webp", "Windows Operating System and Microsoft Office"],
   ["image-19.webp", "COVID-19 Awareness and Prevention"],
-  [
-    "image-20.webp",
-    "COVID-19: Special Course for Informal Healthcare Providers",
-  ],
-  ["image-21.webp", "Spoken English"],
   // [
-  //   "image-22.webp",
+  //   "image-20.webp",
   //   "COVID-19: Special Course for Informal Healthcare Providers",
   // ],
-  ["image-23.webp", "English Fundamentals"],
+  ["image-21.webp", "Spoken English"],
+  // ["image-23.webp", "English Fundamentals"],
   ["image-24.webp", "Personal Leadership"],
-  // ["image-25.webp", "English Fundamentals"],
   [
     "image-26.webp",
     "Online Instructional Course for Class VI and VII Summative Assessment",
   ],
-  // ["image-27.webp", "Personal Leadership"],
-  // ["image-28.webp", "Public Speaking Fundamentals"],
   ["image-29.webp", "National Curriculum Framework 2021"],
-  // ["image-30.webp", "Starting Your Company"],
 ].map(([thumbnail, title]) => ({
   title,
-  // thumbnail,
-  // file: thumbnail.replace(/\.(?:jpe?g|png|webp)$/i, ".pdf"),
   thumbnail: `/${thumbnail}`,
   file: `/${thumbnail.replace(/\.(?:jpg|jpeg|png|webp)$/i, ".pdf")}`,
 }));
